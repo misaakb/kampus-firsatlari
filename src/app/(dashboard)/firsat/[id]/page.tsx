@@ -212,6 +212,11 @@ export default function FirsatDetayPage({ params }: { params: Promise<{ id: stri
             <Badge variant={getBadgeVariant(opportunity.type)}>
               {getLocalizedType(opportunity.type)}
             </Badge>
+            {opportunity.deadline && new Date(opportunity.deadline) < new Date() && (
+              <Badge variant="danger" className="bg-red-500 hover:bg-red-600 text-white font-extrabold text-[9px] uppercase tracking-wide px-2.5">
+                Süresi Doldu
+              </Badge>
+            )}
             {opportunity.sourceName && (
               <span className="text-[10px] font-bold text-white bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full">
                 Kaynak: {opportunity.sourceName}
@@ -390,12 +395,19 @@ export default function FirsatDetayPage({ params }: { params: Promise<{ id: stri
               <div className="flex flex-col gap-2.5 mt-6 border-t border-gray-100 dark:border-slate-800 pt-5">
                 {/* External link CTA */}
                 {opportunity.sourceUrl ? (
-                  <a href={opportunity.sourceUrl} target="_blank" rel="noopener noreferrer" className="w-full">
-                    <Button variant="primary" className="w-full font-bold flex items-center gap-2 py-2 shadow-md">
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>Resmi Başvuruya Git</span>
+                  opportunity.deadline && new Date(opportunity.deadline) < new Date() ? (
+                    <Button variant="secondary" className="w-full font-bold flex items-center justify-center gap-2 py-2 cursor-not-allowed opacity-60 border" disabled>
+                      <Clock className="w-3.5 h-3.5 text-red-500" />
+                      <span>Başvuru Süresi Doldu</span>
                     </Button>
-                  </a>
+                  ) : (
+                    <a href={opportunity.sourceUrl} target="_blank" rel="noopener noreferrer" className="w-full">
+                      <Button variant="primary" className="w-full font-bold flex items-center gap-2 py-2 shadow-md">
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Resmi Başvuruya Git</span>
+                      </Button>
+                    </a>
+                  )
                 ) : (
                   <div className="text-[10px] text-slate-500 bg-slate-50 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/80 rounded-xl p-3 text-center leading-relaxed">
                     🔔 Bu ilan için çevrimiçi başvuru adresi gerekmemektedir. Tarih ve saatte konuma giderek katılabilirsiniz.

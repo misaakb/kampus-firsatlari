@@ -243,13 +243,14 @@ export default function AnaSayfa() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {opportunities.map(opp => {
                 const isBookmarked = user.bookmarks.includes(opp.id);
+                const isExpired = opp.deadline ? new Date(opp.deadline) < new Date() : false;
                 return (
-                  <Card key={opp.id} className="group relative flex flex-col justify-between h-[360px]">
+                  <Card key={opp.id} className={`group relative flex flex-col justify-between h-[360px] ${isExpired ? 'opacity-85 border-red-500/10 bg-slate-50/50 dark:bg-slate-900/10' : ''}`}>
                     <div className="relative h-40 w-full overflow-hidden shrink-0">
                       <img 
                         src={opp.imageUrl || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500'} 
                         alt={opp.title} 
-                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className={`h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ${isExpired ? 'grayscale contrast-75 brightness-75' : ''}`}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                       
@@ -269,11 +270,16 @@ export default function AnaSayfa() {
                         <Badge variant={getBadgeVariant(opp.type)}>
                           {getLocalizedType(opp.type)}
                         </Badge>
+                        {isExpired && (
+                          <Badge variant="danger" className="bg-red-500 text-white font-extrabold text-[9px] uppercase tracking-wide">
+                            Süresi Doldu
+                          </Badge>
+                        )}
                       </div>
                     </div>
 
                     <CardHeader className="p-4 flex-1">
-                      <CardTitle className="text-sm font-bold line-clamp-2 leading-tight group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
+                      <CardTitle className={`text-sm font-bold line-clamp-2 leading-tight transition-colors ${isExpired ? 'text-slate-500 dark:text-slate-400 group-hover:text-red-500 dark:group-hover:text-red-400' : 'group-hover:text-brand-500 dark:group-hover:text-brand-400'}`}>
                         {opp.title}
                       </CardTitle>
                       <CardDescription className="text-xs line-clamp-2 mt-1">
@@ -296,9 +302,10 @@ export default function AnaSayfa() {
                             <span>Tarih: {formatDate(opp.startDate)}</span>
                           </div>
                         ) : opp.deadline ? (
-                          <div className="flex items-center gap-1 text-amber-500 font-medium">
+                          <div className={`flex items-center gap-1 font-medium ${isExpired ? 'text-red-500/80 dark:text-red-400/80' : 'text-amber-500'}`}>
                             <Clock className="w-3 h-3" />
-                            <span>Son Başvuru: {formatDate(opp.deadline)}</span>
+                            <span className={isExpired ? 'line-through' : ''}>Son Başvuru: {formatDate(opp.deadline)}</span>
+                            {isExpired && <span className="font-extrabold text-[9px] bg-red-500/10 px-1 py-0.2 rounded text-red-500">(Geçti)</span>}
                           </div>
                         ) : null}
                       </div>
