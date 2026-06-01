@@ -45,6 +45,8 @@ export default function YonetimPage() {
   const [endDate, setEndDate] = useState('');
   const [deadline, setDeadline] = useState('');
   const [sourceName, setSourceName] = useState('');
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [imageUrl, setImageUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
@@ -101,6 +103,8 @@ export default function YonetimPage() {
           endDate: endDate || undefined,
           deadline: deadline || undefined,
           sourceName: sourceName || user?.name + ' ' + user?.surname + ' Topluluğu',
+          sourceUrl: sourceUrl || undefined,
+          imageUrl: imageUrl || undefined,
           creatorId: user?.id,
           userRole: user?.role
         }),
@@ -123,6 +127,8 @@ export default function YonetimPage() {
         setEndDate('');
         setDeadline('');
         setSourceName('');
+        setSourceUrl('');
+        setImageUrl('');
       } else {
         setIsError(true);
         setMessage(data.error || 'Oluşturma başarısız.');
@@ -305,6 +311,21 @@ export default function YonetimPage() {
                       value={sourceName}
                       onChange={(e) => setSourceName(e.target.value)}
                       placeholder={`Örn: ${user.name} ${user.surname} Topluluğu`}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <Input
+                      label="Başvuru / Resmi Detay Linki (URL)"
+                      value={sourceUrl}
+                      onChange={(e) => setSourceUrl(e.target.value)}
+                      placeholder="Örn: https://www.dpu.edu.tr/index/etkinlik/5333..."
+                    />
+                    <Input
+                      label="Kapak Görseli Linki (URL)"
+                      value={imageUrl}
+                      onChange={(e) => setImageUrl(e.target.value)}
+                      placeholder="Örn: https://images.unsplash.com/photo-..."
                     />
                   </div>
 

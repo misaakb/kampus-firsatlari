@@ -50,8 +50,6 @@ async function main() {
   console.log(`${Object.keys(tags).length} adet ilgi alanı etiketi oluşturuldu.`);
 
   // 3. Create Users
-  // Passwords are plain text here, we can use simple SHA-256 or bcrypt mock equivalent
-  // In code we'll verify it easily. Standard is SHA-256 for lightweight hashing.
   const passwordHash = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'; // "123456" in SHA-256
 
   const superAdmin = await prisma.user.create({
@@ -115,7 +113,7 @@ async function main() {
 
   console.log('Kullanıcılar tohumlandı (admin, kulup, ogrenci).');
 
-  // 4. Create Opportunities
+  // 4. Create Opportunities with highly specific detail URLs
   const opportunities = [
     {
       title: 'DPÜ Bilgisayar Mühendisliği Sektör Buluşmaları - 2026',
@@ -134,7 +132,7 @@ Bu etkinlikte;
 
 *Katılım sertifikalıdır ve ücretsizdir.* Tüm mühendislik ve teknoloji meraklısı öğrencilerimizi bekliyoruz.`,
       type: 'CLUB_ACTIVITY',
-      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlikler',
+      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlik/5330/bilgisayar-muhendisligi-sektor-bulusmalari-2026',
       location: 'DPÜ Mühendislik Fakültesi Konferans Salonu',
       startDate: new Date('2026-06-15T10:00:00'),
       endDate: new Date('2026-06-15T17:00:00'),
@@ -166,7 +164,7 @@ Avrupa'nın anlaşmalı seçkin üniversitelerinde 1 veya 2 dönem eğitim alma 
 
 *Detaylı bilgi ve kılavuz için DPÜ Dış İlişkiler Koordinatörlüğü web sitesini ziyaret edebilirsiniz.*`,
       type: 'ERASMUS',
-      sourceUrl: 'https://www.dpu.edu.tr/index/duyurular',
+      sourceUrl: 'https://www.dpu.edu.tr/index/duyuru/10241/erasmus-ogrenim-ve-staj-hareketliligi-basvurulari-basladi',
       location: 'DPÜ Dış İlişkiler Koordinatörlüğü',
       deadline: new Date('2026-06-30T17:30:00'),
       isVerified: true,
@@ -189,7 +187,7 @@ Avrupa'nın anlaşmalı seçkin üniversitelerinde 1 veya 2 dönem eğitim alma 
 
 **Son Başvuru Tarihi:** 25 Haziran 2026 saat 17:00'ye kadar başvuru evraklarının Sağlık Kültür ve Spor Daire Başkanlığı (SKS) bürosuna elden teslim edilmesi gerekmektedir.`,
       type: 'SCHOLARSHIP',
-      sourceUrl: 'https://www.dpu.edu.tr/index/duyurular',
+      sourceUrl: 'https://www.tev.org.tr/burs/detay/yuksekogrenim-burs-basvurulari',
       location: 'SKS Daire Başkanlığı - Evliya Çelebi Yerleşkesi',
       deadline: new Date('2026-06-25T17:00:00'),
       isVerified: true,
@@ -215,7 +213,7 @@ Avrupa'nın anlaşmalı seçkin üniversitelerinde 1 veya 2 dönem eğitim alma 
 * Her ekipte en az 1 DPÜ öğrencisi bulunmalıdır.
 * Kendi bilgisayarlarınızla katılım zorunludur. Yemek, içecek ve uyku alanı rektörlüğümüzce karşılanacaktır.`,
       type: 'COMPETITION',
-      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlikler',
+      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlik/5331/dpu-yapay-zeka-yenilikci-fikirler-hackathonu',
       location: 'Kütahya Dumlupınar Tasarım Teknokent Seminer Salonu',
       startDate: new Date('2026-06-19T18:00:00'),
       endDate: new Date('2026-06-21T18:00:00'),
@@ -239,7 +237,7 @@ Aylarca süren provaların ardından sahnelenecek bu dramatik eseri kaçırmayı
 
 *Girişler ücretsiz ve biletsizdir. Kapılar 19:00'da açılacaktır.*`,
       type: 'CULTURAL',
-      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlikler',
+      sourceUrl: 'https://www.dpu.edu.tr/index/etkinlik/5332/dpu-tiyatro-toplulugu-kral-lear-gosterimi',
       location: 'DPÜ Kırmızı Salon, Evliya Çelebi Kampüsü',
       startDate: new Date('2026-06-08T19:30:00'),
       endDate: new Date('2026-06-08T22:00:00'),
@@ -266,6 +264,7 @@ DPÜ öğrencileri için kampüsten ücretsiz servis kalkacaktır.
 
 **Kayıt:** Kontenjan 150 öğrenci ile sınırlı olduğundan ön kayıt zorunludur.`,
       type: 'EVENT',
+      sourceUrl: 'https://www.kutahya.bel.tr/etkinlik/1-genclik-ve-doga-sporlari-senligi-basvurulari',
       location: 'Kütahya Frig Vadisi Tabiat Kamp Alanı',
       startDate: new Date('2026-06-20T08:00:00'),
       endDate: new Date('2026-06-21T18:00:00'),
@@ -290,7 +289,7 @@ DPÜ Proje Destek Ofisi ve Mühendislik Fakültesi Dekanlığı ortaklığıyla 
 
 *Tüm 2. ve 3. sınıf lisans öğrencilerimizin bitirme projelerini fonlandırmak üzere bu eğitime katılmalarını önemle tavsiye ederiz.*`,
       type: 'ACADEMIC',
-      sourceUrl: 'https://www.dpu.edu.tr/index/duyurular',
+      sourceUrl: 'https://www.tubitak.gov.tr/tr/burslar/lisans/burs-programlari/icerik-2209-a-universite-ogrencileri-arastirma-projeleri-destekleme-programi',
       location: 'Mühendislik Fakültesi M-2 Amfisi',
       startDate: new Date('2026-06-11T14:00:00'),
       endDate: new Date('2026-06-11T16:30:00'),
@@ -314,6 +313,7 @@ DPÜ Engelsiz Öğrenci Birimi olarak, yeni dönemde yerleşkelerimizde engelli 
 
 Bu anlamlı projede yer almak, sosyal sorumluluk bilincini artırmak ve Engelsiz Kampüs Gönüllülük Sertifikası almak için ilk oryantasyon toplantımıza bekliyoruz.`,
       type: 'VOLUNTEER',
+      sourceUrl: 'https://engelsiz.dpu.edu.tr/index/duyuru/10321/dpu-engelsiz-kampus-gonullu-refakatci-basvurulari',
       location: 'DPÜ Engelsiz Öğrenci Birimi Ofisi (SKS Yanı)',
       startDate: new Date('2026-06-10T11:00:00'),
       endDate: new Date('2026-06-10T13:00:00'),

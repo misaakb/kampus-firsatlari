@@ -9,6 +9,8 @@ export async function POST(request: Request) {
       content, 
       type, 
       location, 
+      sourceUrl,
+      imageUrl,
       startDate, 
       endDate, 
       deadline, 
@@ -40,13 +42,14 @@ export async function POST(request: Request) {
         content,
         type,
         location: location || null,
+        sourceUrl: sourceUrl || null,
         startDate: parsedStartDate,
         endDate: parsedEndDate,
         deadline: parsedDeadline,
         sourceName: sourceName || 'Öğrenci Kulübü',
         creatorId: creatorId || null,
         isVerified,
-        imageUrl: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800', // Default cover
+        imageUrl: imageUrl || 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800', // Default cover
       },
     });
 

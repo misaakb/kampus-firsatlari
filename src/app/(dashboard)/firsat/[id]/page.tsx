@@ -288,6 +288,46 @@ export default function FirsatDetayPage({ params }: { params: Promise<{ id: stri
                 ))}
               </div>
 
+              {/* Başvuru ve Kaynak Bilgisi Rehberi (Application & Source Guide) */}
+              <div className="mt-6 p-5 rounded-xl border border-brand-500/10 bg-brand-500/5 dark:bg-brand-950/20 flex flex-col gap-4">
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                  <span className="p-1 rounded-md bg-brand-500/20 text-brand-600 dark:text-brand-400">
+                    <AlertCircle className="w-4 h-4 animate-pulse" />
+                  </span>
+                  Başvuru ve Kaynak Rehberi ℹ️
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                  <div className="flex flex-col gap-1.5">
+                    <span className="font-extrabold text-slate-400 dark:text-slate-500 tracking-wider">NEREDEN ALINDI? (KAYNAK)</span>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                      {opportunity.sourceName ? (
+                        <>
+                          Bu fırsat ve detaylar resmi olarak <span className="font-bold text-slate-900 dark:text-white">{opportunity.sourceName}</span> tarafından yayınlanmıştır. KampüsFırsatları sistemi, öğrencilerin resmi duyurulara tek bir noktadan kolayca ulaşmasını sağlar.
+                        </>
+                      ) : (
+                        <>
+                          Bu fırsat üniversite resmi duyuru ve etkinlik panolarından otomatik olarak tespit edilip sizler için KampüsFırsatları platformuna eklenmiştir.
+                        </>
+                      )}
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-1.5 border-t md:border-t-0 md:border-l border-gray-200/50 dark:border-slate-800/50 pt-3 md:pt-0 md:pl-5">
+                    <span className="font-extrabold text-slate-400 dark:text-slate-500 tracking-wider">NASIL BAŞVURU YAPILIR?</span>
+                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                      {opportunity.sourceUrl ? (
+                        <>
+                          Resmi başvuru, katılım veya bilet işlemlerinizi tamamlamak için sağ taraftaki (mobilde aşağıda bulunan) <span className="font-bold text-brand-600 dark:text-brand-400 inline-flex items-center gap-0.5">"Resmi Başvuruya Git" <ExternalLink className="w-3 h-3 inline" /></span> butonuna tıklayarak doğrudan organizatörün resmi web sayfasına geçiş yapabilirsiniz.
+                        </>
+                      ) : (
+                        <>
+                          Bu etkinlik/duyuru için herhangi bir ön başvuru veya kayıt formu gerekmemektedir. Bilgiler bölümünde belirtilen konum, tarih ve saatte doğrudan katılım sağlayabilirsiniz.
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
             </CardContent>
           </Card>
         </div>
@@ -349,13 +389,17 @@ export default function FirsatDetayPage({ params }: { params: Promise<{ id: stri
               {/* Action buttons stack */}
               <div className="flex flex-col gap-2.5 mt-6 border-t border-gray-100 dark:border-slate-800 pt-5">
                 {/* External link CTA */}
-                {opportunity.sourceUrl && (
+                {opportunity.sourceUrl ? (
                   <a href={opportunity.sourceUrl} target="_blank" rel="noopener noreferrer" className="w-full">
                     <Button variant="primary" className="w-full font-bold flex items-center gap-2 py-2 shadow-md">
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>Resmi Başvuruya Git</span>
                     </Button>
                   </a>
+                ) : (
+                  <div className="text-[10px] text-slate-500 bg-slate-50 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800/80 rounded-xl p-3 text-center leading-relaxed">
+                    🔔 Bu ilan için çevrimiçi başvuru adresi gerekmemektedir. Tarih ve saatte konuma giderek katılabilirsiniz.
+                  </div>
                 )}
 
                 {/* Add to Calendar (.ics) CTA */}
