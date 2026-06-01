@@ -15,7 +15,8 @@ import {
   RefreshCw,
   Clock,
   ArrowRight,
-  BookmarkCheck
+  BookmarkCheck,
+  ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -28,6 +29,7 @@ interface Opportunity {
   startDate?: string;
   deadline?: string;
   sourceName?: string;
+  sourceUrl?: string;
   imageUrl?: string;
   tags: { name: string; slug: string }[];
 }
@@ -302,10 +304,22 @@ export default function AnaSayfa() {
                       </div>
                     </CardContent>
 
-                    <div className="p-4 pt-0 shrink-0 border-t border-gray-100/50 dark:border-slate-800/30 flex justify-between items-center h-12">
-                      <span className="text-[10px] font-bold text-slate-400 truncate max-w-[120px]">
-                        {opp.sourceName || 'Kampüs'}
-                      </span>
+                    <div className="p-4 pt-0 shrink-0 border-t border-gray-100/50 dark:border-slate-800/30 flex justify-between items-center h-12 w-full gap-2">
+                      {opp.sourceUrl ? (
+                        <a 
+                          href={opp.sourceUrl} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="text-[10px] font-bold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1 max-w-[120px] truncate"
+                        >
+                          <span>{opp.sourceName || 'Resmi Kaynak'}</span>
+                          <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                        </a>
+                      ) : (
+                        <span className="text-[10px] font-bold text-slate-400 truncate max-w-[120px]">
+                          {opp.sourceName || 'Kampüs'}
+                        </span>
+                      )}
                       <Link href={`/firsat/${opp.id}`}>
                         <span className="text-[11px] font-bold text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 cursor-pointer">
                           Detayları Gör <ArrowRight className="w-3 h-3" />
