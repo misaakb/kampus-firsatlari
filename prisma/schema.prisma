@@ -1,0 +1,95 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  passwordHash  String
+  name          String
+  surname       String
+  role          String         @default("STUDENT") // STUDENT, CLUB_ADMIN, SUPER_ADMIN
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  // Student Profile
+  university    String?        // e.g., "Kütahya Dumlupınar Üniversitesi"
+  department    String?        // e.g., "Bilgisayar Mühendisliği"
+  grade         Int?           // e.g., 1, 2, 3, 4
+  bio           String?
+  avatarUrl     String?
+
+  // Relations
+  interests     InterestTag[]  @relation("UserInterests")
+  bookmarks     Bookmark[]
+  createdEvents Opportunity[]  @relation("ClubAdminEvents")
+}
+
+model InterestTag {
+  id            String         @id @default(uuid())
+  name          String         @unique // e.g., "Yazılım", "Tiyatro", "Spor", "Yurt Dışı"
+  slug          String         @unique
+  category      String         // e.g., "Teknoloji", "Sosyal", "Kariyer"
+  
+  // Relations
+  users         User[]         @relation("UserInterests")
+  opportunities Opportunity[]  @relation("OpportunityTags")
+}
+
+model Opportunity {
+  id            String          @id @default(uuid())
+  title         String          // Başlık
+  description   String          // Açıklama
+  content       String          // Detaylı İçerik (Markdown/HTML)
+  type          String          // ANNOUNCEMENT, EVENT, CLUB_ACTIVITY, SCHOLARSHIP, INTERNSHIP, ERASMUS, VOLUNTEER, COMPETITION, ACADEMIC, CULTURAL
+  sourceUrl     String?         // Orijinal kaynak linki (Scrape edildiyse)
+  imageUrl      String?         // Görsel Linki
+  location      String?         // Konum (e.g., "DPÜ Evliya Çelebi Yerleşkesi")
+  
+  // Key Dates
+  startDate     DateTime?       // Başlangıç tarihi (etkinlikler için)
+  endDate       DateTime?       // Bitiş tarihi
+  deadline      DateTime?       // Son başvuru tarihi
+  
+  // Meta
+  isVerified    Boolean         @default(false) // Admin onayı
+  views         Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  // Source Info
+  sourceName    String?         // e.g., "DPÜ Bilgi İşlem", "Kütahya Belediyesi"
+  
+  // Relations
+  creatorId     String?         // Manuel ekleyen Kulüp Yöneticisi
+  creator       User?           @relation("ClubAdminEvents", fields: [creatorId], references: [id])
+  tags          InterestTag[]   @relation("OpportunityTags")
+  bookmarks     Bookmark[]
+}
+
+model Bookmark {
+  id            String         @id @default(uuid())
+  userId        String
+  opportunityId String
+  createdAt     DateTime       @default(now())
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  opportunity   Opportunity    @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, opportunityId])
+}
+
+model ScraperLog {
+  id            String         @id @default(uuid())
+  sourceName    String         // e.g., "dpu-duyurular"
+  status        String         // "SUCCESS", "FAILED"
+  itemsFound    Int            @default(0)
+  itemsAdded    Int            @default(0)
+  errorMessage  String?
+  runAt         DateTime       @default(now())
+}
