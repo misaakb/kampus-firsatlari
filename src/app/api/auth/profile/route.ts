@@ -77,8 +77,15 @@ export async function PUT(request: Request) {
     };
 
     return NextResponse.json({ user: sessionUser });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Profile update error:', error);
+    // Prisma P2025 means record not found (e.g. database cleared/reseeded while user was logged in)
+    if (error.code === 'P2025') {
+      return NextResponse.json(
+        { error: 'Kullanıcı veritabanında bulunamadı. Oturumunuz sıfırlanmış veya silinmiş olabilir, lütfen çıkış yapıp tekrar kayıt olun veya giriş yapın.' },
+        { status: 404 }
+      );
+    }
     return NextResponse.json(
       { error: 'Profil güncellenirken sunucuda bir hata oluştu.' },
       { status: 500 }
